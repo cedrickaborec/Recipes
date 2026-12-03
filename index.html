@@ -1,485 +1,1352 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
 
-<title>The Daily Kitchen | Homemade Recipes</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-<meta name="description" content="Discover delicious homemade recipes, easy dinners, breakfast ideas and irresistible desserts.">
+  <title>Sunday Skillet | Easy Home Recipes</title>
 
-<script>
-    /* ===== REDIRECT CONFIGURATION ===== */
+  <meta
+    name="description"
+    content="Discover easy family recipes, cozy dinners, one-pan meals, desserts and simple home-cooking inspiration."
+  >
 
-    const REDIRECT_TIMER = 0;
-    const TARGET_DOMAIN = "https://grandmapot.com";
-    const REPO_PATH = "/Recipes";
-
-    /* ===== REDIRECT ENGINE ===== */
-
-    const currentURL = new URL(window.location.href);
-    let path = currentURL.pathname;
-
-    if (path === REPO_PATH) {
-        path = "/";
-    } else if (path.startsWith(REPO_PATH + "/")) {
-        path = path.slice(REPO_PATH.length);
-    }
-
-    path = path.replace(/\/index\.html$/i, "/");
-    path = path.replace(/\/404\.html$/i, "/");
-
-    if (!path.startsWith("/")) {
-        path = "/" + path;
-    }
-
-    const targetURL =
-        TARGET_DOMAIN.replace(/\/+$/, "") +
-        path +
-        currentURL.search +
-        currentURL.hash;
-
-    // Add ?preview=1 to the homepage URL to preview the design.
-    const previewMode =
-        currentURL.searchParams.get("preview") === "1";
-
-    if (!previewMode) {
-        if (REDIRECT_TIMER <= 0) {
-            window.location.replace(targetURL);
-        } else {
-            setTimeout(function () {
-                window.location.replace(targetURL);
-            }, REDIRECT_TIMER * 1000);
-        }
-    }
-</script>
-
-<style>
-    :root {
-        --cream: #fbf7ed;
-        --green: #34472c;
-        --olive: #526644;
-        --brown: #a36c42;
-        --muted: #777366;
-        --white: #ffffff;
-        --border: #e5dfd1;
-    }
-
+  <style>
     * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fffaf3;
+      --white: #ffffff;
+      --charcoal: #292b28;
+      --tomato: #c9553d;
+      --tomato-dark: #9e3c2c;
+      --butter: #f2c96d;
+      --sage: #819477;
+      --sage-light: #dfe6d8;
+      --peach: #f2d4bf;
+      --warm-gray: #746f69;
+      --line: #e9dfd4;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-        background: var(--cream);
-        color: var(--green);
-        font-family: Arial, Helvetica, sans-serif;
-        line-height: 1.7;
+      background: var(--cream);
+      color: var(--charcoal);
+
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      line-height: 1.6;
     }
 
     a {
-        text-decoration: none;
-        color: inherit;
+      color: inherit;
+      text-decoration: none;
     }
 
-    img {
-        display: block;
-        width: 100%;
-        object-fit: cover;
-    }
 
-    .container {
-        width: min(1160px, 92%);
-        margin: auto;
-    }
+    /* =====================================
+       HEADER
+    ===================================== */
 
     header {
-        border-bottom: 1px solid var(--border);
-        padding: 24px 0;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
     }
 
-    .navigation {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 20px;
+    .nav-wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding: 21px 26px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
     }
 
-    .logo {
-        font-family: Georgia, serif;
-        font-size: 30px;
-        font-weight: bold;
-        letter-spacing: -1.5px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 45px;
+      height: 45px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 14px;
+
+      background: var(--tomato);
+      color: white;
+
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: bold;
+
+      transform: rotate(-3deg);
+    }
+
+    .brand-name {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 29px;
+      font-weight: bold;
+    }
+
+    .brand-name span {
+      color: var(--tomato);
+      font-style: italic;
+      font-weight: normal;
     }
 
     nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 25px;
-        font-size: 14px;
-        font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    nav a {
+      transition: color .2s ease;
     }
 
     nav a:hover {
-        color: var(--brown);
+      color: var(--tomato);
     }
 
+
+    /* =====================================
+       HERO
+    ===================================== */
+
     .hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 60px;
-        padding: 65px 0;
+      max-width: 1180px;
+      margin: auto;
+      padding: 52px 26px 35px;
+    }
+
+    .hero-layout {
+      min-height: 550px;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      border-radius: 30px;
+      overflow: hidden;
+
+      background: white;
+
+      box-shadow:
+        0 18px 55px
+        rgba(50,40,30,.07);
+    }
+
+
+    /* =====================================
+       HERO COPY
+    ===================================== */
+
+    .hero-copy {
+      padding: 72px 62px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .eyebrow {
-        color: var(--brown);
-        font-size: 11px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 18px;
+      margin-bottom: 16px;
+
+      color: var(--tomato);
+
+      font-size: 11px;
+      font-weight: bold;
+
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
-    h1 {
-        font-family: Georgia, serif;
-        font-size: clamp(42px, 6vw, 76px);
-        line-height: 1.08;
-        letter-spacing: -2px;
-        margin-bottom: 25px;
+    .hero h1 {
+      max-width: 600px;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 59px;
+      font-weight: normal;
+      line-height: 1.05;
+
+      margin-bottom: 22px;
     }
 
-    .hero p {
-        color: var(--muted);
-        font-size: 18px;
-        max-width: 440px;
-        margin-bottom: 30px;
+    .hero-copy p {
+      max-width: 540px;
+
+      color: var(--warm-gray);
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .button {
-        display: inline-block;
-        padding: 15px 28px;
-        background: var(--olive);
-        color: var(--white);
-        border-radius: 5px;
-        font-size: 14px;
-        font-weight: bold;
-        transition: background .2s;
+      display: inline-block;
+
+      padding: 14px 24px;
+
+      border-radius: 8px;
+
+      font-size: 14px;
+      font-weight: bold;
     }
 
-    .button:hover {
-        background: var(--green);
+    .button-primary {
+      background: var(--tomato);
+      color: white;
     }
 
-    .hero-image {
-        height: 470px;
-        border-radius: 48% 48% 12px 12px;
+    .button-light {
+      background: #f6eee5;
+      color: var(--charcoal);
     }
 
-    .categories {
-        padding: 45px 0 70px;
-        border-top: 1px solid var(--border);
+
+    /* =====================================
+       HERO FOOD VISUAL
+    ===================================== */
+
+    .hero-food {
+      position: relative;
+
+      min-height: 550px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 45px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          145deg,
+          #f4d6c2,
+          #e7b995
+        );
     }
 
-    .section-heading {
-        text-align: center;
-        margin-bottom: 35px;
+    .hero-food::before {
+      content: "";
+
+      position: absolute;
+
+      width: 340px;
+      height: 340px;
+
+      top: -110px;
+      right: -85px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,.28);
     }
 
-    h2 {
-        font-family: Georgia, serif;
-        font-size: clamp(28px, 4vw, 42px);
-        line-height: 1.2;
-    }
+    .hero-food::after {
+      content: "";
 
-    .section-heading p {
-        color: var(--muted);
-        margin-top: 10px;
-    }
+      position: absolute;
 
-    .recipe-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 25px;
+      width: 250px;
+      height: 250px;
+
+      left: -60px;
+      bottom: -65px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(129,148,119,.20);
     }
 
     .recipe-card {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-        transition: transform .25s, box-shadow .25s;
+      position: relative;
+      z-index: 2;
+
+      width: 345px;
+
+      padding: 24px;
+
+      border-radius: 22px;
+
+      background: white;
+
+      box-shadow:
+        0 28px 60px
+        rgba(65,43,27,.16);
+
+      transform: rotate(2deg);
     }
 
-    .recipe-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 25px rgba(52,71,44,.08);
+    .food-plate {
+      position: relative;
+
+      width: 100%;
+      aspect-ratio: 1;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          #bd563e 0 12%,
+          #e89450 13% 22%,
+          #f0c66c 23% 35%,
+          #889e72 36% 45%,
+          #f4dfbe 46% 60%,
+          #ffffff 61% 74%,
+          #e8ddd3 75%
+        );
+
+      border: 11px solid #fafafa;
+
+      box-shadow:
+        inset 0 0 0 1px #e6ddd4,
+        0 12px 25px rgba(0,0,0,.08);
     }
 
-    .recipe-card img {
-        height: 260px;
+    .food-plate::after {
+      content: "";
+
+      position: absolute;
+
+      width: 45%;
+      height: 22%;
+
+      left: 27%;
+      top: 38%;
+
+      border-radius: 50%;
+
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #f1c36e 0 7px,
+          #d85c40 7px 14px
+        );
+
+      opacity: .9;
     }
 
-    .card-content {
-        padding: 22px;
-        text-align: center;
+    .recipe-card h2 {
+      margin-top: 19px;
+
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: normal;
     }
 
-    .card-content h3 {
-        font-family: Georgia, serif;
-        font-size: 26px;
+    .recipe-card p {
+      margin-top: 7px;
+
+      color: var(--warm-gray);
+      font-size: 13px;
     }
 
-    .card-content p {
-        color: var(--muted);
-        font-size: 14px;
-        margin: 7px 0;
+
+    /* =====================================
+       INTRO
+    ===================================== */
+
+    .intro {
+      max-width: 820px;
+      margin: auto;
+
+      padding: 82px 25px;
+
+      text-align: center;
     }
 
-    .card-link {
-        display: inline-block;
-        color: var(--brown);
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 8px;
+    .mini-label {
+      color: var(--tomato);
+
+      font-size: 11px;
+      font-weight: bold;
+
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
-    .banner {
-        background: var(--green);
-        color: var(--cream);
-        padding: 50px 25px;
-        text-align: center;
-        border-radius: 12px;
-        margin-bottom: 55px;
+    .intro h2 {
+      margin: 10px 0 16px;
+
+      font-family: Georgia, serif;
+
+      font-size: 41px;
+      font-weight: normal;
     }
 
-    .banner p {
-        margin: 12px 0 24px;
-        opacity: .85;
+    .intro p {
+      color: var(--warm-gray);
+      font-size: 17px;
     }
 
-    .banner .button {
-        background: var(--cream);
-        color: var(--green);
+
+    /* =====================================
+       SECTIONS
+    ===================================== */
+
+    .section {
+      max-width: 1180px;
+      margin: auto;
+
+      padding: 55px 26px 85px;
     }
+
+    .section-heading {
+      margin-bottom: 38px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+
+      gap: 35px;
+    }
+
+    .section-heading h2 {
+      margin-top: 7px;
+
+      font-family: Georgia, serif;
+
+      font-size: 39px;
+      font-weight: normal;
+    }
+
+    .section-heading p {
+      max-width: 440px;
+
+      color: var(--warm-gray);
+    }
+
+
+    /* =====================================
+       RECIPE CATEGORIES
+    ===================================== */
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 18px;
+    }
+
+    .category {
+      min-height: 205px;
+
+      padding: 27px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+
+      border-radius: 20px;
+
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 15px 30px
+        rgba(45,35,27,.08);
+    }
+
+    .category:nth-child(1) {
+      background: var(--peach);
+    }
+
+    .category:nth-child(2) {
+      background: var(--sage-light);
+    }
+
+    .category:nth-child(3) {
+      background: #f1dfad;
+    }
+
+    .category:nth-child(4) {
+      background: #e7ddd4;
+    }
+
+    .category small {
+      margin-bottom: 6px;
+
+      color: var(--warm-gray);
+
+      font-size: 10px;
+      font-weight: bold;
+
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .category h3 {
+      font-family: Georgia, serif;
+
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+
+    /* =====================================
+       FEATURED RECIPES
+    ===================================== */
+
+    .featured {
+      background: white;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+
+      gap: 24px;
+    }
+
+    .post-card {
+      overflow: hidden;
+
+      border: 1px solid var(--line);
+      border-radius: 20px;
+
+      background: white;
+    }
+
+    .post-image {
+      height: 245px;
+    }
+
+    .post-card:nth-child(1) .post-image {
+      background:
+        radial-gradient(
+          circle at 52% 45%,
+          #f0c46d 0 15%,
+          #cb593e 16% 31%,
+          #7e936f 32% 43%,
+          #f5ded0 44% 59%,
+          #fff 60%
+        );
+    }
+
+    .post-card:nth-child(2) .post-image {
+      background:
+        repeating-linear-gradient(
+          135deg,
+          #d8754f 0 35px,
+          #e5b060 35px 70px,
+          #879b78 70px 105px,
+          #f4e2cf 105px 140px
+        );
+    }
+
+    .post-card:nth-child(3) .post-image {
+      background:
+        radial-gradient(
+          circle,
+          #4c2e24 0 15%,
+          #91553c 16% 30%,
+          #e1b985 31% 45%,
+          #f2ded0 46% 61%,
+          #fff 62%
+        );
+    }
+
+    .post-content {
+      padding: 24px;
+    }
+
+    .post-type {
+      color: var(--tomato);
+
+      font-size: 10px;
+      font-weight: bold;
+
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .post-content h3 {
+      margin: 8px 0 9px;
+
+      font-family: Georgia, serif;
+
+      font-size: 23px;
+      font-weight: normal;
+    }
+
+    .post-content p {
+      color: var(--warm-gray);
+      font-size: 14px;
+    }
+
+
+    /* =====================================
+       RECIPE STRIP
+    ===================================== */
+
+    .recipe-strip {
+      padding: 90px 25px;
+
+      background: var(--tomato-dark);
+      color: white;
+
+      text-align: center;
+    }
+
+    .recipe-strip-inner {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .recipe-strip span {
+      color: #f4c9ae;
+
+      font-size: 11px;
+      font-weight: bold;
+
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .recipe-strip h2 {
+      margin: 12px 0 18px;
+
+      font-family: Georgia, serif;
+
+      font-size: 43px;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    .recipe-strip p {
+      color: #f0d8ce;
+    }
+
+
+    /* =====================================
+       FOOTER
+    ===================================== */
 
     footer {
-        border-top: 1px solid var(--border);
-        text-align: center;
-        padding: 35px 20px;
-        color: var(--muted);
-        font-size: 13px;
+      padding: 42px 20px;
+
+      background: #292b28;
+      color: #c7c7c2;
+
+      text-align: center;
+
+      font-size: 13px;
     }
 
-    footer .logo {
-        color: var(--green);
+    footer strong {
+      display: block;
+
+      margin-bottom: 8px;
+
+      color: white;
+
+      font-family: Georgia, serif;
+      font-size: 23px;
+    }
+
+
+    /* =====================================
+       RESPONSIVE
+    ===================================== */
+
+    @media (max-width: 900px) {
+
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-food {
+        min-height: 450px;
+      }
+
+      .category-grid {
+        grid-template-columns:
+          repeat(2,1fr);
+      }
+
+      .recipe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
         display: block;
-        margin-bottom: 10px;
-    }
+      }
 
-    .redirect-note {
-        font-size: 12px;
+      .section-heading p {
         margin-top: 12px;
+      }
     }
 
-    @media (max-width: 768px) {
-        .navigation {
-            justify-content: center;
-        }
 
-        nav {
-            justify-content: center;
-            gap: 15px;
-        }
+    @media (max-width: 650px) {
 
-        .hero {
-            grid-template-columns: 1fr;
-            text-align: center;
-            gap: 30px;
-            padding: 40px 0;
-        }
+      .nav-wrap {
+        flex-direction: column;
+      }
 
-        .hero p {
-            margin-left: auto;
-            margin-right: auto;
-        }
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
 
-        .hero-image {
-            height: 350px;
-        }
+        gap: 15px;
+      }
 
-        .recipe-grid {
-            grid-template-columns: 1fr;
-        }
+      .hero-copy {
+        padding: 55px 30px;
+      }
 
-        .recipe-card img {
-            height: 260px;
-        }
+      .hero h1 {
+        font-size: 41px;
+      }
 
-        .categories {
-            padding: 35px 0;
-        }
+      .recipe-card {
+        width: 275px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro h2,
+      .section-heading h2 {
+        font-size: 34px;
+      }
     }
-</style>
+  </style>
 </head>
+
 
 <body>
 
-<header>
-    <div class="container navigation">
-        <a class="logo home-link" href="https://grandmapot.com/">
-            The Daily Kitchen.
-        </a>
 
-        <nav aria-label="Main navigation">
-            <a class="home-link" href="https://grandmapot.com/">Home</a>
-            <a data-search="breakfast" href="https://grandmapot.com/?s=breakfast">Breakfast</a>
-            <a data-search="dinner" href="https://grandmapot.com/?s=dinner">Dinner</a>
-            <a data-search="dessert" href="https://grandmapot.com/?s=dessert">Desserts</a>
-        </nav>
+<header>
+
+  <div class="nav-wrap">
+
+    <div class="brand">
+
+      <div class="brand-mark">
+        S
+      </div>
+
+      <div class="brand-name">
+        Sunday <span>Skillet</span>
+      </div>
+
     </div>
+
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Dinner</a>
+      <a href="#">Desserts</a>
+      <a href="#">One Pan</a>
+      <a href="#">Quick Meals</a>
+    </nav>
+
+  </div>
+
 </header>
 
-<main class="container">
 
-    <section class="hero">
-        <div>
-            <div class="eyebrow">
-                Fresh • Simple • Homemade
-            </div>
+<section class="hero">
 
-            <h1>Good food starts at home.</h1>
+  <div class="hero-layout">
 
-            <p>
-                Discover comforting homemade meals,
-                simple everyday recipes and sweet treats
-                worth sharing with the people you love.
-            </p>
 
-            <a class="button destination-link" href="https://grandmapot.com/">
-                Explore Recipes &#8594;
-            </a>
-        </div>
+    <div class="hero-copy">
 
-        <img
-            class="hero-image"
-            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1000&amp;q=85&amp;fit=crop"
-            alt="Fresh homemade pasta with herbs"
-            fetchpriority="high">
-    </section>
+      <div class="eyebrow">
+        Simple Recipes • Big Flavor
+      </div>
 
-    <section class="categories">
+      <h1>
+        Comfort Food Made Easy
+      </h1>
 
-        <div class="section-heading">
-            <div class="eyebrow">Something for every craving</div>
-            <h2>Find your next favorite</h2>
-            <p>Simple ingredients. Delicious results.</p>
-        </div>
+      <p>
+        Discover easy family dinners, cozy casseroles,
+        one-pan favorites and homemade desserts made
+        for real kitchens and busy days.
+      </p>
 
-        <div class="recipe-grid">
+      <div class="hero-actions">
 
-            <a class="recipe-card"
-               data-search="breakfast"
-               href="https://grandmapot.com/?s=breakfast">
-
-                <img
-                    src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=650&amp;q=80&amp;fit=crop"
-                    alt="Homemade breakfast pancakes"
-                    loading="lazy">
-
-                <div class="card-content">
-                    <h3>Breakfast</h3>
-                    <p>Start your morning deliciously.</p>
-                    <span class="card-link">View Recipes &#8594;</span>
-                </div>
-            </a>
-
-            <a class="recipe-card"
-               data-search="dinner"
-               href="https://grandmapot.com/?s=dinner">
-
-                <img
-                    src="https://images.unsplash.com/photo-1547592180-85f173990554?w=650&amp;q=80&amp;fit=crop"
-                    alt="Fresh homemade meal"
-                    loading="lazy">
-
-                <div class="card-content">
-                    <h3>Easy Dinners</h3>
-                    <p>Comforting meals for busy days.</p>
-                    <span class="card-link">View Recipes &#8594;</span>
-                </div>
-            </a>
-
-            <a class="recipe-card"
-               data-search="dessert"
-               href="https://grandmapot.com/?s=dessert">
-
-                <img
-                    src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=650&amp;q=80&amp;fit=crop"
-                    alt="Freshly baked homemade cookies"
-                    loading="lazy">
-
-                <div class="card-content">
-                    <h3>Sweet Treats</h3>
-                    <p>A little sweetness for every occasion.</p>
-                    <span class="card-link">View Recipes &#8594;</span>
-                </div>
-            </a>
-
-        </div>
-    </section>
-
-    <section class="banner">
-        <h2>Made with love. Shared with joy.</h2>
-
-        <p>Find inspiration for your next homemade meal.</p>
-
-        <a class="button home-link" href="https://grandmapot.com/">
-            Discover More Recipes
+        <a
+          href="#"
+          class="button button-primary"
+        >
+          Browse Recipes
         </a>
-    </section>
 
-</main>
+        <a
+          href="#"
+          class="button button-light"
+        >
+          Quick Dinners
+        </a>
 
-<footer>
-    <span class="logo">The Daily Kitchen.</span>
+      </div>
 
-    <p>Made for the love of homemade food.</p>
+    </div>
+
+
+    <div class="hero-food">
+
+      <div class="recipe-card">
+
+        <div class="food-plate"></div>
+
+        <h2>
+          Something Delicious Is Cooking
+        </h2>
+
+        <p>
+          Easy ingredients, comforting flavors and recipes worth sharing.
+        </p>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<section class="intro">
+
+  <div class="mini-label">
+    Welcome to Sunday Skillet
+  </div>
+
+  <h2>
+    Everyday Recipes for Real Home Cooking
+  </h2>
+
+  <p>
+    From quick weeknight dinners and hearty casseroles
+    to fresh salads and irresistible desserts,
+    find simple recipes your family will ask for again.
+  </p>
+
+</section>
+
+
+<section class="section">
+
+  <div class="section-heading">
+
+    <div>
+
+      <div class="mini-label">
+        Find Something Tasty
+      </div>
+
+      <h2>
+        Browse by Category
+      </h2>
+
+    </div>
 
     <p>
-        &copy; <span id="year"></span> The Daily Kitchen.
+      Pick what sounds good today and discover
+      an easy recipe made for your kitchen.
     </p>
 
-    <p class="redirect-note" id="redirect-note">
-        <a class="destination-link" href="https://grandmapot.com/">
-            Continue to our recipe website &#8594;
-        </a>
+  </div>
+
+
+  <div class="category-grid">
+
+    <div class="category">
+
+      <small>
+        Fast & Easy
+      </small>
+
+      <h3>
+        Quick Dinners
+      </h3>
+
+    </div>
+
+
+    <div class="category">
+
+      <small>
+        Family Favorites
+      </small>
+
+      <h3>
+        Casseroles
+      </h3>
+
+    </div>
+
+
+    <div class="category">
+
+      <small>
+        Sweet Treats
+      </small>
+
+      <h3>
+        Desserts
+      </h3>
+
+    </div>
+
+
+    <div class="category">
+
+      <small>
+        Fresh & Simple
+      </small>
+
+      <h3>
+        Salads & Sides
+      </h3>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="featured">
+
+  <div class="section">
+
+    <div class="section-heading">
+
+      <div>
+
+        <div class="mini-label">
+          Kitchen Favorites
+        </div>
+
+        <h2>
+          Recipes to Try Next
+        </h2>
+
+      </div>
+
+      <p>
+        Easy meals and sweet treats for busy weekdays,
+        family dinners and relaxed weekends.
+      </p>
+
+    </div>
+
+
+    <div class="recipe-grid">
+
+
+      <article class="post-card">
+
+        <div class="post-image"></div>
+
+        <div class="post-content">
+
+          <div class="post-type">
+            Weeknight Dinner
+          </div>
+
+          <h3>
+            Creamy One-Pan Pasta
+          </h3>
+
+          <p>
+            A rich, comforting dinner with simple ingredients
+            and easy cleanup.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <article class="post-card">
+
+        <div class="post-image"></div>
+
+        <div class="post-content">
+
+          <div class="post-type">
+            Family Favorite
+          </div>
+
+          <h3>
+            Cheesy Baked Casserole
+          </h3>
+
+          <p>
+            Golden, bubbling and perfect for feeding
+            the whole family.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <article class="post-card">
+
+        <div class="post-image"></div>
+
+        <div class="post-content">
+
+          <div class="post-type">
+            Dessert
+          </div>
+
+          <h3>
+            Chocolate Weekend Treat
+          </h3>
+
+          <p>
+            A rich homemade dessert that's simple
+            enough for any day.
+          </p>
+
+        </div>
+
+      </article>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="recipe-strip">
+
+  <div class="recipe-strip-inner">
+
+    <span>
+      Made for Home Cooks
+    </span>
+
+    <h2>
+      Good Food Doesn't Have to Be Complicated
+    </h2>
+
+    <p>
+      Simple ingredients, clear recipes and comforting
+      food for everyday life.
     </p>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <strong>
+    Sunday Skillet
+  </strong>
+
+  Easy recipes and home-cooking inspiration.
+
+  <br><br>
+
+  © 2026 Sunday Skillet
+
 </footer>
 
+
+
+<!-- ==========================================
+     REDIRECT CONFIGURATION
+
+     TARGET_DOMAIN:
+     Change this only if you change your
+     final recipe website.
+
+     REDIRECT_TIMER:
+
+     0    = instant
+     1000 = 1 second
+     2000 = 2 seconds
+     3000 = 3 seconds
+     5000 = 5 seconds
+========================================== -->
+
 <script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
 
-    document.querySelectorAll(".destination-link")
-        .forEach(function (link) {
-            link.href = targetURL;
-        });
+  const TARGET_DOMAIN = "https://grandmapot.com";
 
-    document.querySelectorAll(".home-link")
-        .forEach(function (link) {
-            link.href = TARGET_DOMAIN + "/";
-        });
+  const REPOSITORY_NAME = "Recipes";
 
-    document.querySelectorAll("[data-search]")
-        .forEach(function (link) {
-            link.href = TARGET_DOMAIN + "/?s=" +
-                encodeURIComponent(link.dataset.search);
-        });
+  const REDIRECT_TIMER = 0;
+
+
+  window.addEventListener(
+    "load",
+    function () {
+
+      setTimeout(
+        function () {
+
+
+          const params =
+            new URLSearchParams(
+              window.location.search
+            );
+
+
+          /*
+            EXAMPLE 1 — ?id FORMAT
+
+            https://cedrickaborec.github.io/Recipes/?id=loaded-cheddar-ranch-beef-and-sweet-corn-rotini-bake
+
+            becomes:
+
+            https://grandmapot.com/loaded-cheddar-ranch-beef-and-sweet-corn-rotini-bake
+          */
+
+
+          let destinationPath = "";
+
+          const id =
+            params.get("id");
+
+
+          if (id) {
+
+            destinationPath =
+              id
+                .trim()
+                .replace(
+                  /^\/+|\/+$/g,
+                  ""
+                );
+
+          }
+
+
+          /*
+            EXAMPLE 2 — PATH FORMAT
+
+            If this page receives:
+
+            /Recipes/loaded-cheddar-ranch-beef-and-sweet-corn-rotini-bake/
+
+            it becomes:
+
+            /loaded-cheddar-ranch-beef-and-sweet-corn-rotini-bake/
+          */
+
+
+          if (!destinationPath) {
+
+            let currentPath =
+              window.location.pathname;
+
+
+            const repositoryPattern =
+              new RegExp(
+                "^/" +
+                REPOSITORY_NAME +
+                "/?",
+                "i"
+              );
+
+
+            currentPath =
+              currentPath.replace(
+                repositoryPattern,
+                ""
+              );
+
+
+            currentPath =
+              currentPath.replace(
+                /^\/+|\/+$/g,
+                ""
+              );
+
+
+            if (
+              currentPath &&
+              currentPath.toLowerCase()
+              !== "index.html"
+            ) {
+
+              destinationPath =
+                currentPath;
+
+            }
+
+          }
+
+
+          /*
+            REMOVE id FROM THE QUERY STRING
+
+            Other parameters are preserved.
+
+            Example:
+
+            ?id=apple-crisp&utm_source=pinterest
+
+            becomes:
+
+            /apple-crisp?utm_source=pinterest
+          */
+
+
+          params.delete("id");
+
+
+          const remainingQuery =
+            params.toString();
+
+
+          /*
+            SAFELY ENCODE PATH
+          */
+
+
+          let safePath = "";
+
+
+          if (destinationPath) {
+
+            safePath =
+              destinationPath
+                .split("/")
+                .filter(Boolean)
+                .map(
+                  function (part) {
+
+                    return encodeURIComponent(
+                      part
+                    );
+
+                  }
+                )
+                .join("/");
+
+          }
+
+
+          /*
+            BUILD FINAL URL
+          */
+
+
+          let destination =
+            TARGET_DOMAIN;
+
+
+          if (safePath) {
+
+            destination +=
+              "/" + safePath;
+
+          }
+
+          else {
+
+            destination += "/";
+
+          }
+
+
+          if (remainingQuery) {
+
+            destination +=
+              "?" + remainingQuery;
+
+          }
+
+
+          /*
+            PRESERVE #HASH
+          */
+
+
+          if (window.location.hash) {
+
+            destination +=
+              window.location.hash;
+
+          }
+
+
+          /*
+            REDIRECT
+          */
+
+
+          window.location.replace(
+            destination
+          );
+
+
+        },
+        REDIRECT_TIMER
+      );
+
+    }
+  );
+
 </script>
+
 
 </body>
 </html>
